@@ -7,13 +7,14 @@
     <link href="http://www.zotero.org/styles/dokuz-eylul-universitesi-sosyal-bilimler-enstitusu-klasik" rel="self"/>
     <link href="https://sbe.deu.edu.tr" xml:lang="tr" rel="documentation"/>
     <author>
-      <name>DEÜ SBE CSL Style Team</name>
+      <name>Fatih Genç</name>
+      <email>fatih.genc1998@hotmail.com</email>
     </author>
     <category citation-format="note"/>
     <category field="social_science"/>
     <category field="humanities"/>
-    <summary xml:lang="tr">Dokuz Eylül Üniversitesi Sosyal Bilimler Enstitüsü tez yazım kılavuzuna (Klasik Dipnot Yöntemi) uygun olarak hazırlanmıştır.</summary>
-    <updated>2026-08-16T17:30:00+00:00</updated>
+    <summary xml:lang="tr">Dokuz Eylül Üniversitesi Sosyal Bilimler Enstitüsü tez yazım kılavuzuna (Klasik Dipnot Yöntemi) uygun olarak Fatih Genç tarafından hazırlanmıştır.</summary>
+    <updated>2026-08-16T17:35:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
@@ -135,11 +136,27 @@
     </choose>
   </macro>
 
-  <!-- Çevirmen & Editör Bilgileri -->
-  <macro name="secondary-contributors">
+  <!-- Çevirmen & Editör Bilgileri (Dipnot: Ed. parantezli / Kitap çevirmeni çev. ) -->
+  <macro name="secondary-contributors-note">
     <choose>
       <if type="chapter paper-conference" match="any">
         <names variable="editor" prefix="(Ed. " suffix=")">
+          <name and="text" delimiter=", " delimiter-precedes-last="never"/>
+        </names>
+      </if>
+      <else-if type="book report" match="any">
+        <names variable="translator" prefix="çev. ">
+          <name and="text" delimiter=", " delimiter-precedes-last="never"/>
+        </names>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- Çevirmen & Editör Bilgileri (Kaynakça: Ed. düz / Kitap çevirmeni çev. ) -->
+  <macro name="secondary-contributors-bib">
+    <choose>
+      <if type="chapter paper-conference" match="any">
+        <names variable="editor" prefix="Ed. ">
           <name and="text" delimiter=", " delimiter-precedes-last="never"/>
         </names>
       </if>
@@ -291,7 +308,7 @@
             <text macro="author-note"/>
             <text macro="title"/>
             <text macro="container-title"/>
-            <text macro="secondary-contributors"/>
+            <text macro="secondary-contributors-note"/>
             <text macro="edition"/>
             <text macro="publisher-info"/>
             <text macro="locators-journal"/>
@@ -320,7 +337,7 @@
         <group delimiter=", ">
           <text macro="title"/>
           <text macro="container-title"/>
-          <text macro="secondary-contributors"/>
+          <text macro="secondary-contributors-bib"/>
           <text macro="edition"/>
           <text macro="publisher-info"/>
           <text macro="locators-journal"/>
