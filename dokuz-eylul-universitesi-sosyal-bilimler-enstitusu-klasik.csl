@@ -13,7 +13,7 @@
     <category field="social_science"/>
     <category field="humanities"/>
     <summary>Dokuz Eylül Üniversitesi Sosyal Bilimler Enstitüsü Tez Yazım Kılavuzu (2011) Dipnot ve Klasik Kaynakça Atıf Stili</summary>
-    <updated>2026-08-16T15:00:00+00:00</updated>
+    <updated>2026-08-16T15:35:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
@@ -100,15 +100,34 @@
     </choose>
   </macro>
 
-  <!-- Kısa Başlık (Aynı yazarın birden fazla eseri olduğunda ikinci geçişte) -->
-  <macro name="title-short">
+  <!-- Anımsatıcı / Kısa Başlık: Dipnot İlk Geçişte Parantez İçinde Gösterim (Örn: (CMR), (Medeni Hukuk)) -->
+  <macro name="reminder-title-note">
     <choose>
-      <if type="bill book graphic legal_case legislation motion_picture report song thesis" match="any">
-        <text variable="title" form="short" font-weight="bold"/>
+      <if variable="title-short">
+        <text variable="title-short" prefix="(" suffix=")"/>
       </if>
-      <else>
-        <text variable="title" form="short" quotes="true"/>
-      </else>
+      <else-if disambiguate="true">
+        <text variable="title" form="short" prefix="(" suffix=")"/>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- Tekrar Geçişlerde Kısa Başlık (Örn: Akıncı, CMR, s.101 veya Serozan, Medeni Hukuk, s.80) -->
+  <macro name="subsequent-title-short">
+    <choose>
+      <if variable="title-short">
+        <text variable="title-short"/>
+      </if>
+      <else-if disambiguate="true">
+        <choose>
+          <if type="bill book graphic legal_case legislation motion_picture report song thesis" match="any">
+            <text variable="title" form="short"/>
+          </if>
+          <else>
+            <text variable="title" form="short" quotes="true"/>
+          </else>
+        </choose>
+      </else-if>
     </choose>
   </macro>
 
@@ -116,7 +135,7 @@
   <macro name="secondary-contributors">
     <choose>
       <if type="chapter paper-conference" match="any">
-        <names variable="editor" prefix="Ed. ">
+        <names variable="editor" prefix="(Ed. " suffix=")">
           <name and="text" delimiter=", " delimiter-precedes-last="never"/>
         </names>
       </if>
@@ -257,16 +276,12 @@
         <if position="subsequent">
           <group delimiter=", ">
             <text macro="author-short"/>
-            <choose>
-              <if disambiguate="true">
-                <text macro="title-short"/>
-              </if>
-            </choose>
+            <text macro="subsequent-title-short"/>
             <text macro="point-locators"/>
           </group>
         </if>
 
-        <!-- İlk Geçiş (Tam Künye) -->
+        <!-- İlk Geçiş (Tam Künye + Varsa Anımsatıcı Başlık) -->
         <else>
           <group delimiter=", ">
             <text macro="author-note"/>
@@ -277,6 +292,7 @@
             <text macro="publisher-info"/>
             <text macro="locators-journal"/>
             <text macro="date"/>
+            <text macro="reminder-title-note"/>
             <text macro="access"/>
             <text macro="point-locators"/>
           </group>
@@ -287,6 +303,7 @@
 
 
   <!-- ==================== KAYNAKÇA (BIBLIOGRAPHY) ==================== -->
+  <!-- Kaynakçada parantez içi anımsatıcı başlık KULLANILMAZ, tam künye yazılır -->
   <bibliography hanging-indent="false" entry-spacing="1">
     <sort>
       <key macro="author-bib"/>
