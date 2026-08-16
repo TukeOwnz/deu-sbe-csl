@@ -13,7 +13,7 @@
     <category field="social_science"/>
     <category field="humanities"/>
     <summary>Dokuz Eylül Üniversitesi Sosyal Bilimler Enstitüsü Tez Yazım Kılavuzu (2011) Dipnot ve Klasik Kaynakça Atıf Stili</summary>
-    <updated>2026-08-16T15:35:00+00:00</updated>
+    <updated>2026-08-16T15:42:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
@@ -100,34 +100,38 @@
     </choose>
   </macro>
 
-  <!-- Anımsatıcı / Kısa Başlık: Dipnot İlk Geçişte Parantez İçinde Gösterim (Örn: (CMR), (Medeni Hukuk)) -->
+  <!-- Anımsatıcı Başlık: İlk geçişte SADECE metin içinde aynı yazarın birden çok eseri çakışıyorsa devreye girer -->
   <macro name="reminder-title-note">
     <choose>
-      <if variable="title-short">
-        <text variable="title-short" prefix="(" suffix=")"/>
+      <if disambiguate="true">
+        <choose>
+          <if variable="title-short">
+            <text variable="title-short" prefix="(" suffix=")"/>
+          </if>
+          <else>
+            <text variable="title" form="short" prefix="(" suffix=")"/>
+          </else>
+        </choose>
       </if>
-      <else-if disambiguate="true">
-        <text variable="title" form="short" prefix="(" suffix=")"/>
-      </else-if>
     </choose>
   </macro>
 
-  <!-- Tekrar Geçişlerde Kısa Başlık (Örn: Akıncı, CMR, s.101 veya Serozan, Medeni Hukuk, s.80) -->
+  <!-- Tekrar Geçişlerde Kısa Başlık: SADECE metin içinde aynı yazarın birden çok eseri çakışıyorsa devreye girer -->
   <macro name="subsequent-title-short">
     <choose>
-      <if variable="title-short">
-        <text variable="title-short"/>
-      </if>
-      <else-if disambiguate="true">
+      <if disambiguate="true">
         <choose>
-          <if type="bill book graphic legal_case legislation motion_picture report song thesis" match="any">
-            <text variable="title" form="short"/>
+          <if variable="title-short">
+            <text variable="title-short"/>
           </if>
+          <else-if type="bill book graphic legal_case legislation motion_picture report song thesis" match="any">
+            <text variable="title" form="short" font-weight="bold"/>
+          </else-if>
           <else>
             <text variable="title" form="short" quotes="true"/>
           </else>
         </choose>
-      </else-if>
+      </if>
     </choose>
   </macro>
 
@@ -272,7 +276,7 @@
   <citation et-al-min="3" et-al-use-first="1" disambiguate-add-names="true" disambiguate-add-givenname="true">
     <layout delimiter="; " suffix=".">
       <choose>
-        <!-- İkinci ve Sonraki Geçişler (a.g.e. KESİNLİKLE KULLANILMAZ: Soyadı, [Kısa Başlık], s. X) -->
+        <!-- İkinci ve Sonraki Geçişler (a.g.e. KESİNLİKLE KULLANILMAZ) -->
         <if position="subsequent">
           <group delimiter=", ">
             <text macro="author-short"/>
@@ -281,7 +285,7 @@
           </group>
         </if>
 
-        <!-- İlk Geçiş (Tam Künye + Varsa Anımsatıcı Başlık) -->
+        <!-- İlk Geçiş (Tam Künye) -->
         <else>
           <group delimiter=", ">
             <text macro="author-note"/>
