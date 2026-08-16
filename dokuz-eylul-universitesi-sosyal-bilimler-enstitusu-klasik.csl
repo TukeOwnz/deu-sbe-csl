@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" demote-non-dropping-particle="sort-only" default-locale="tr-TR">
   <info>
-    <title>Dokuz Eylül Üniversitesi - Sosyal Bilimler Enstitüsü (Dipnotlu - Klasik Yöntem)</title>
-    <title-short>DEÜ SBE (Klasik Dipnot)</title-short>
+    <title>Dokuz Eylül Üniversitesi - Sosyal Bilimler Enstitüsü (Dipnotlu - Türkçe)</title>
+    <title-short>DEÜ SBE (Dipnot)</title-short>
     <id>http://www.zotero.org/styles/dokuz-eylul-universitesi-sosyal-bilimler-enstitusu-klasik</id>
     <link href="http://www.zotero.org/styles/dokuz-eylul-universitesi-sosyal-bilimler-enstitusu-klasik" rel="self"/>
-    <link href="https://sbe.deu.edu.tr" rel="documentation"/>
+    <link href="https://sbe.deu.edu.tr" xml:lang="tr" rel="documentation"/>
     <author>
-      <name>DEÜ SBE CSL Project</name>
+      <name>DEÜ SBE CSL Style Team</name>
     </author>
     <category citation-format="note"/>
     <category field="social_science"/>
     <category field="humanities"/>
-    <summary>Dokuz Eylül Üniversitesi Sosyal Bilimler Enstitüsü Tez Yazım Kılavuzu (2011) Dipnot ve Klasik Kaynakça Atıf Stili</summary>
-    <updated>2026-08-16T15:42:00+00:00</updated>
+    <summary xml:lang="tr">Dokuz Eylül Üniversitesi Sosyal Bilimler Enstitüsü tez yazım kılavuzuna (Klasik Dipnot Yöntemi) uygun olarak hazırlanmıştır.</summary>
+    <updated>2026-08-16T17:30:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
@@ -201,7 +201,7 @@
     </choose>
   </macro>
 
-  <!-- Cilt ve Sayı (Cilt:5, Sayı:1) -->
+  <!-- Cilt ve Sayı (Cilt: 5, Sayı: 1) -->
   <macro name="locators-journal">
     <group delimiter=", ">
       <group delimiter="">
@@ -215,7 +215,7 @@
     </group>
   </macro>
 
-  <!-- Tarih Bilgisi -->
+  <!-- Tarih Bilgisi (Gazete ve İnternet için GG.AA.YYYY, diğerleri için Yıl) -->
   <macro name="date">
     <choose>
       <if variable="issued">
@@ -237,7 +237,7 @@
     </choose>
   </macro>
 
-  <!-- İnternet Erişim Bilgisi -->
+  <!-- İnternet Erişim Bilgisi: URL, (Erişim Tarihi: GG.AA.YYYY) -->
   <macro name="access">
     <choose>
       <if variable="URL">
