@@ -10,7 +10,7 @@ Bu depo, **Dokuz Eylül Üniversitesi Sosyal Bilimler Enstitüsü Tez Yazım Kı
 ## 🚀 Zotero'ya Doğrudan Yükleme (Tek Tıkla Kurulum)
 
 1. Aşağıdaki bağlantıya **tıklayın** (veya bağlantıyı kopyalayıp tarayıcınızın adres çubuğuna yapıştırıp Enter'a basın):
-   > **[Stili Zotero'ya Yüklemek İçin Tıklayın](https://raw.githubusercontent.com/fatihgenc/deu-sbe-csl/main/dokuz-eylul-universitesi-sosyal-bilimler-enstitusu-klasik.csl)** *(GitHub kullanıcı adınıza göre güncellenecektir)*
+   > **[Stili Zotero'ya Yüklemek İçin Tıklayın](https://raw.githubusercontent.com/TukeOwnz/deu-sbe-csl/main/dokuz-eylul-universitesi-sosyal-bilimler-enstitusu-klasik.csl)**
 2. Zotero açıkken tarayıcınız *"Bu stili Zotero'ya yüklemek istiyor musunuz?"* uyarısı verecektir. **Evet / Yükle** butonuna basarak anında ekleyebilirsiniz.
 
 ---
